@@ -1,5 +1,8 @@
 /** Operasi pada entri (transaksi / note) dari UI: edit, hapus, koreksi kategori. */
 import { planKeywordLearning } from '../parser/learn';
+import { extractTags, removeTags } from '../parser/tags';
+import { cleanup } from '../parser/text';
+import { toISODate } from '../parser/dates';
 import { categoriesRepo, notesRepo, transactionsRepo } from '../db/repositories';
 import type { EntryRef, Note, Transaction } from '../db/types';
 
@@ -78,4 +81,13 @@ export async function lastEntry(): Promise<{ ref: EntryRef; label: string } | nu
 	if (lastTx && (!lastNote || lastTx.createdAt >= lastNote.createdAt))
 		return { ref: { table: 'transactions', id: lastTx.id }, label: lastTx.description };
 	return { ref: { table: 'notes', id: lastNote!.id }, label: lastNote!.text };
+}
+
+/** Tambah note/to-do langsung (dari tab Notes). Tag "#kata" diambil dari teks. */
+export async function createNote(input: string, kind: 'note' | 'todo', now = new Date()): Promise<Note | null> {
+	const raw = input.trim();
+	if (!raw) return null;
+	const tags = extractTags(raw);
+	const text = cleanup(removeTags(raw)) || raw;
+	return notesRepo.create({ kind, text, tags, done: false, doneAt: null, date: toISODate(now), rawInput: raw });
 }

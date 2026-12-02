@@ -3,7 +3,7 @@ import { useTestDb } from '../db/test-setup';
 import { ensureSeeded } from '../db/seed';
 import { categoriesRepo, chatRepo, notesRepo, transactionsRepo } from '../db/repositories';
 import { sendMessage } from './chat';
-import { updateTransaction, toggleTodo, deleteEntry } from './entries';
+import { updateTransaction, toggleTodo, deleteEntry, createNote } from './entries';
 
 const { tick } = useTestDb();
 const NOW = new Date(2026, 11, 2, 10);
@@ -118,5 +118,13 @@ describe('entries', () => {
 		expect((await toggleTodo(n.id))?.done).toBe(false);
 		expect(await deleteEntry({ table: 'notes', id: n.id })).toBe(true);
 		expect(await notesRepo.list()).toHaveLength(0);
+	});
+});
+
+describe('createNote', () => {
+	it('mengambil tag & membuat to-do', async () => {
+		const n = await createNote('beli susu #rumah', 'todo', NOW);
+		expect(n).toMatchObject({ kind: 'todo', text: 'beli susu', tags: ['rumah'], date: '2026-12-02', done: false });
+		expect(await createNote('  ', 'note')).toBeNull();
 	});
 });

@@ -1,7 +1,7 @@
 /** Repository per tabel. UI hanya boleh mengakses data lewat modul ini. */
 import { normalize } from '../parser/text';
 import { BaseRepository, now } from './base-repo';
-import type { Budget, Category, ChatMessage, Note, Setting, Transaction } from './types';
+import type { Budget, Category, ChatMessage, NewRecord, Note, Setting, Transaction } from './types';
 import type { CategoryRule } from '../parser/types';
 
 const byDateDesc = (a: Transaction, b: Transaction) =>
@@ -148,8 +148,24 @@ class SettingRepository extends BaseRepository<Setting> {
 }
 
 class ChatRepository extends BaseRepository<ChatMessage> {
+	private lastCreatedAt = 0;
+
 	constructor() {
 		super((db) => db.chatMessages);
+	}
+
+	/**
+	 * createdAt dibuat selalu naik supaya urutan pesan stabil walau pesan user
+	 * dan balasan bot tercipta di milidetik yang sama.
+	 */
+	override async create(data: NewRecord<ChatMessage>): Promise<ChatMessage> {
+		const last = await this.table.orderBy('createdAt').last();
+		const floor = Math.max(this.lastCreatedAt, last?.createdAt ?? 0) + 1;
+		const record = this.build(data);
+		if (record.createdAt < floor) record.createdAt = record.updatedAt = floor;
+		this.lastCreatedAt = record.createdAt;
+		await this.table.add(record);
+		return record;
 	}
 
 	/** Pesan terakhir (urut lama → baru). */

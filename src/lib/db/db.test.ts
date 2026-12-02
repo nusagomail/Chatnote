@@ -270,3 +270,10 @@ describe('backup & restore', () => {
 		expect(() => parseBackup({ app: 'chatnote', version: 1, data: { transactions: [{ id: 1 }] } })).toThrow('rusak');
 	});
 });
+
+describe('chatRepo urutan', () => {
+	it('pesan yang dibuat di milidetik yang sama tetap berurutan', async () => {
+		for (let i = 0; i < 20; i++) await chatRepo.create({ role: i % 2 ? 'bot' : 'user', text: `m${i}`, ref: null, variant: null });
+		expect((await chatRepo.recent()).map((m) => m.text)).toEqual(Array.from({ length: 20 }, (_, i) => `m${i}`));
+	});
+});
