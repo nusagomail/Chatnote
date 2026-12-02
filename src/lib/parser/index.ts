@@ -5,7 +5,8 @@ export { extractAmount, findAmounts, parseNumber } from './amount';
 export { extractDate } from './date';
 export { extractTags } from './tags';
 export { detectDirection, INCOME_KEYWORDS } from './direction';
-export { matchCategory, findCategoryByTerm, findFallbackCategory, extractKeyword } from './category';
+export { matchCategory, findCategoryByTerm, findFallbackCategory, extractKeyword, significantWords } from './category';
+export { planKeywordLearning, type LearnPlan } from './learn';
 export { detectQuery, detectUndo, detectPrefix } from './intent';
 export { toISODate, fromISODate, addDays } from './dates';
 

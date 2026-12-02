@@ -79,8 +79,12 @@ const STOPWORDS = new Set([
  * baru saat user mengoreksi kategori. Contoh: "beli bensin pertalite" → "bensin".
  */
 export function extractKeyword(description: string): string | null {
-	const words = normalize(description)
+	return significantWords(description)[0] ?? null;
+}
+
+/** Kata-kata bermakna (tanpa stopword/angka/kata sangat pendek). */
+export function significantWords(text: string): string[] {
+	return normalize(text)
 		.split(' ')
 		.filter((w) => w.length >= 3 && !/^\d+$/.test(w) && !STOPWORDS.has(w));
-	return words[0] ?? null;
 }
