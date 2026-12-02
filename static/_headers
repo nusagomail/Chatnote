@@ -1,0 +1,10 @@
+# Header untuk Cloudflare Workers static assets.
+# Service worker & manifest harus selalu dicek ulang agar auto-update PWA berjalan.
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/_app/version.json
+  Cache-Control: no-cache
+/_app/immutable/*
+  Cache-Control: public, max-age=31536000, immutable

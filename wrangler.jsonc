@@ -1,9 +1,12 @@
 {
-	// Worker statis: hanya menyajikan hasil build SvelteKit (SPA).
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Worker tanpa kode server: hanya menyajikan hasil build SvelteKit (SPA statis).
 	"name": "chatnote",
 	"compatibility_date": "2026-11-01",
 	"assets": {
+		// Output @sveltejs/adapter-static (lihat svelte.config.js).
 		"directory": "./build",
+		// Rute yang tidak ada sebagai file (mis. /keuangan) dilayani index.html.
 		"not_found_handling": "single-page-application"
 	}
 }

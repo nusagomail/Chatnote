@@ -12,7 +12,9 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "cf:dev": "npm run build && wrangler dev"
   },
   "dependencies": {
     "chart.js": "^4.6.2",
@@ -30,6 +32,10 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vite": "^7.3.8",
-    "vitest": "~4.0.18"
+    "vitest": "~4.0.18",
+    "wrangler": "^4.170.0"
+  },
+  "engines": {
+    "node": ">=20.19"
   }
 }
